@@ -1,65 +1,50 @@
-# Ecommerce Website
+# E-commerce Store — Spring Boot Services
 
-This is an e-commerce website built using full-stack web development technologies. The website allows users to browse products and services online.
+Backend source for the companion [React storefront](https://github.com/gurusumiran25/E-commerce-website). The repository contains three Spring Boot services and an API gateway.
 
-## Watch this video demo here
-[![Watch this demo here](https://img.youtube.com/vi/r7Tiu2uz9KU/0.jpg)](https://www.youtube.com/watch?v=r7Tiu2uz9KU)
+## Tech stack
 
-## Table of content
+- Java 17 and Spring Boot
+- Spring Data JPA
+- MySQL
+- Spring Cloud Gateway
+- Maven
 
-* **Features**
-* **Technologies**
-* **Tools Required**
-* **Installation Guide**
+## Service layout
 
-## Features
+- `backendone/` — catalog services for products, categories, sections, and reviews
+- `backendtwo/` — cart and order service
+- `backendthree/` — user service
+- `backendone/backend-gateway/` — routes frontend requests to the services
 
-* Browse through and search among the available products
-* View product details, images, and customer reviews
-* Add products to your shopping cart
-* Create an account to track your orders and save your favorite items
+The gateway listens on port 8090. Its routes currently target services on ports 8081, 8082, and 8083.
 
-## Technologies
+## Database configuration
 
-* **Frontend** - React, Redux, Bootstrap, HTML, CSS
-* **Backend** - Spring Boot, RestAPI
-* **Database** - MySQL
-* **Testing** - Mockito, JUnit
+The services use the local `project_db` MySQL database. Set `DB_USERNAME` and `DB_PASSWORD` in the environment before starting them. The database URL can be overridden with `DB_URL`.
 
-## Tools Required
+Example for Linux or macOS:
 
-The following are the tools and dependencies needed to locally run this project:
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/project_db"
+export DB_USERNAME="your_local_username"
+export DB_PASSWORD="your_local_password"
+```
 
-* [Node.js](https://nodejs.org/en/)
-* [Java IDE with JDK](https://www.jetbrains.com/idea/download/)
-* [MySQL Database](https://dev.mysql.com/downloads/mysql/)
-* [Git](https://git-scm.com/downloads/)
+PowerShell:
 
-## Installation Guide
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/project_db"
+$env:DB_USERNAME = "your_local_username"
+$env:DB_PASSWORD = "your_local_password"
+```
 
-To run the project locally follow these steps:
+## Run locally
 
-* Clone the repo in your local machine
-    ```
-    git clone https://github.com/Rafael00X/E-Commerce
-    ```
+Start MySQL and create `project_db`. Run each service from its project directory, then start the gateway. The gateway is under `backendone/backend-gateway/`; its included Maven wrapper can be used with `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`). The backend-one project includes a Maven wrapper; backend-two and backend-three require Maven installed.
 
-* Open the backend spring boot projects in Java IDE and enter the database connection details in `application.properties` files of all the backend projects. The files are located in `src/main/resources/application.properties`.
+Confirm that backend-one is configured for port 8081 before starting the complete stack; the gateway routes catalog requests to that port.
 
-* Run the backend projects. To run them, you need to run the `main()` method in the main classes respectively.
+## Current scope
 
-* After the backend servers start, type this link in browser to populate the database
-    ```
-    http://localhost:8081/dev/resetdb
-    ```
-
-* Go to the frontend project directory and install npm dependencies, then run the project
-    ```
-    npm install
-    npm start
-    ```
-
-* The application is now running on your local machine. You can visit it by going to the following link
-    ```
-    http://localhost:3000
-    ```
+This repository contains backend source. Add a verified end-to-end demo and database setup details when the full stack is ready to run.
